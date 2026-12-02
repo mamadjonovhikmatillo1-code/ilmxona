@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="pyBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080b12"/>
+      <stop offset="100%" stop-color="#111927"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#pyBg)"/>
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+    <line x1="0" y1="135" x2="1200" y2="135"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="405" x2="1200" y2="405"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="240" y1="0" x2="240" y2="675"/>
+    <line x1="600" y1="0" x2="600" y2="675"/>
+    <line x1="960" y1="0" x2="960" y2="675"/>
+  </g>
+  <g fill="#121826" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2">
+    <rect x="150" y="190" width="250" height="120" rx="18"/>
+    <rect x="475" y="275" width="250" height="120" rx="18" stroke="#f59e0b" stroke-opacity="0.7"/>
+    <rect x="800" y="190" width="250" height="120" rx="18"/>
+    <rect x="475" y="455" width="250" height="110" rx="18"/>
+  </g>
+  <path d="M400 250 C440 250, 440 335, 475 335" stroke="#f59e0b" stroke-width="3" fill="none"/>
+  <path d="M725 335 C760 335, 760 250, 800 250" stroke="#3b82f6" stroke-width="3" fill="none"/>
+  <path d="M600 395 L600 455" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="475" cy="335" r="7" fill="#f59e0b"/>
+  <circle cx="725" cy="335" r="7" fill="#3b82f6"/>
+  <rect x="515" y="312" width="170" height="14" rx="7" fill="#f59e0b" opacity="0.85"/>
+  <rect x="515" y="340" width="120" height="12" rx="6" fill="#94a3b8" opacity="0.5"/>
+</svg>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="uz" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILMXONA</title>
+  <meta name="description"
+    content="Kurslar, interaktiv dars studiyasi, tajribali ustozlar va o'quvchi rivojlanishini jonli kuzatish platformasi." />
+  <meta property="og:title" content="ILMXONA — Zamonaviy Onlayn Ta'lim Platformasi" />
+  <meta property="og:description"
+    content="Kurslar, interaktiv dars studiyasi, tajribali ustozlar va o'quvchi rivojlanishini jonli kuzatish platformasi." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/png" href="Custom-Icon-Design-Flatastic-7-Courses.512.png" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-aura" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" aria-label="ILMXONA bosh sahifa">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ilmLogoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="24" height="24" rx="7" stroke="url(#ilmLogoGrad)" stroke-width="3" />
+          <path d="M11 21V11L21 21V11" stroke="url(#ilmLogoGrad)" stroke-width="2.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span>ILMXONA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Asosiy bo'limlar">
+        <a href="#courses" class="nav-link" data-section="courses">Kurslar</a>
+        <a href="#lessons" class="nav-link" data-section="lessons">Darslar</a>
+        <a href="#instructors" class="nav-link" data-section="instructors">Ustozlar</a>
+        <a href="#progress" class="nav-link" data-section="progress">Natija</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Mavzuni almashtirish"
+          title="Mavzuni almashtirish">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="drawer-open-btn" class="enrolled-btn magnetic-btn"
+          aria-label="Mening kurslarimni ochish">
+          <span>Mening kurslarim</span>
+          <span id="enrolled-badge" class="enrolled-badge">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal-fade" style="--delay: 0.04s">
+            <span>Ta'lim studiyasi</span>
+            <span aria-hidden="true">·</span>
+            <span>O'zbek tilida amaliy kurslar</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="reveal-mask">
+              <span class="reveal-line" style="--delay: 0.08s">Bilimni yangi</span>
+            </span>
+            <span class="reveal-mask">
+              <span class="reveal-line" style="--delay: 0.16s">bosqichga olib</span>
+            </span>
+            <span class="reveal-mask">
+              <span class="reveal-line hero-accent" style="--delay: 0.24s">chiqing.</span>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle reveal-fade" style="--delay: 0.34s">
+            Amaliy darslar, tajribali ustozlar va shaxsiy rivojlanish tahlili bir platformada. Har bir tugallangan modul
+            sizni haqiqiy loyihaga yaqinlashtiradi.
+          </p>
+
+          <div class="hero-actions reveal-fade" style="--delay: 0.42s">
+            <a href="#lessons" class="btn-primary magnetic-btn">
+              <span>Darsni davom ettirish</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#courses" class="btn-outline">
+              <span>Barcha kurslar</span>
+            </a>
+          </div>
+
+          <div class="hero-kpi-strip reveal-fade" style="--delay: 0.5s">
+            <div class="kpi-item">
+              <div id="hero-xp-value" class="kpi-num">1 070 XP</div>
+              <div class="kpi-label">To'plangan tajriba</div>
+            </div>
+            <div class="kpi-divider" aria-hidden="true"></div>
+            <div class="kpi-item">
+              <div id="hero-lessons-count" class="kpi-num">4 / 24</div>
+              <div class="kpi-label">Tugallangan darslar</div>
+            </div>
+            <div class="kpi-divider" aria-hidden="true"></div>
+            <div class="kpi-item">
+              <div id="hero-streak-value" class="kpi-num">14 kun</div>
+              <div class="kpi-label">Faol seriya</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal-card" style="--delay: 0.22s">
+          <div class="orbit-deck" id="hero-orbit-deck">
+            <div class="deck-backdrop-card deck-back-2" aria-hidden="true"></div>
+            <div class="deck-backdrop-card deck-back-1" aria-hidden="true"></div>
+            <div class="deck-front-card tilt-surface" id="hero-featured-card">
+              <img id="hero-course-img" src="./images/course_frontend_1796226925184.jpg" alt="Faol kurs"
+                referrerpolicy="no-referrer" />
+              <div class="card-scrim"></div>
+              <div class="spotlight-glare"></div>
+
+              <div class="deck-top-bar">
+                <div class="deck-meta-text">
+                  <span id="hero-course-cat">Dasturlash</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="hero-course-level">O'rta daraja</span>
+                </div>
+                <button type="button" id="hero-cycle-btn" class="cycle-btn" aria-label="Keyingi kursni ko'rsatish"
+                  title="Keyingi kurs">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+                    <path d="M21 3v5h-5"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="deck-bottom-bar">
+                <div class="deck-course-info">
+                  <span class="deck-instructor" id="hero-course-instructor">Ustoz: Azizbek Karimov</span>
+                  <h2 id="hero-course-title">Frontend Arxitektura</h2>
+                </div>
+
+                <div class="deck-progress-block">
+                  <div class="deck-progress-head">
+                    <span>Kurs o'zlashtirilishi</span>
+                    <strong id="hero-course-percent">40%</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div id="hero-course-fill" class="progress-fill" style="width: 40%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="section-block">
+      <div class="container">
+        <div class="section-header kinetic-reveal">
+          <div>
+            <span class="section-index">01. Yo'nalishlar</span>
+            <h2 class="section-title">Amaliy kurslar katalogi</h2>
+          </div>
+
+          <div class="courses-toolbar">
+            <div class="search-field">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <label for="course-search-input" class="sr-only">Kurs yoki ustoz qidirish</label>
+              <input id="course-search-input" type="text" placeholder="Kurs yoki ustoz qidirish..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-tabs kinetic-reveal" role="tablist" aria-label="Kurs kategoriyalari">
+          <button type="button" class="filter-tab active" data-category="Barchasi" role="tab"
+            aria-selected="true">Barchasi</button>
+          <button type="button" class="filter-tab" data-category="Dasturlash" role="tab"
+            aria-selected="false">Dasturlash</button>
+          <button type="button" class="filter-tab" data-category="Dizayn" role="tab"
+            aria-selected="false">Dizayn</button>
+          <button type="button" class="filter-tab" data-category="Sun'iy intellekt" role="tab"
+            aria-selected="false">Sun'iy intellekt</button>
+          <button type="button" class="filter-tab" data-category="Biznes" role="tab"
+            aria-selected="false">Biznes</button>
+        </div>
+
+        <div id="courses-grid" class="courses-grid"></div>
+      </div>
+    </section>
+
+    <section id="lessons" class="section-block">
+      <div class="container">
+        <div class="section-header kinetic-reveal">
+          <div>
+            <span class="section-index">02. Interaktiv studiya</span>
+            <h2 class="section-title">Darslar va amaliyot maydoni</h2>
+          </div>
+          <div class="studio-course-meta">
+            <span id="studio-active-course-name">Frontend Arxitektura</span>
+            <span aria-hidden="true">·</span>
+            <span id="studio-active-progress">2 / 4 dars</span>
+          </div>
+        </div>
+
+        <div class="studio-layout kinetic-reveal">
+          <div class="curriculum-panel">
+            <div class="curriculum-header">
+              <h3>O'quv dasturi</h3>
+              <span id="curriculum-duration">14 soat</span>
+            </div>
+            <div id="lessons-list" class="lessons-list" role="listbox" aria-label="Kurs darslari"></div>
+          </div>
+
+          <div class="player-panel" id="lesson-player-card">
+            <div class="lesson-detail-top">
+              <div class="lesson-meta-strip">
+                <span id="player-lesson-number" class="player-lesson-number">01-dars</span>
+                <span aria-hidden="true">·</span>
+                <span id="player-lesson-type" class="player-type">Video dars</span>
+                <span aria-hidden="true">·</span>
+                <span id="player-lesson-duration" class="player-time">18:00</span>
+              </div>
+
+              <button type="button" id="lesson-complete-btn" class="complete-lesson-btn">
+                <span id="lesson-complete-label">Darsni yakunlash</span>
+              </button>
+            </div>
+
+            <div class="player-details">
+              <h3 id="player-lesson-title" class="player-lesson-title">Komponentlar arxitekturasi va holat oqimi</h3>
+              <p id="player-lesson-summary" class="player-lesson-summary">
+                Modulli interfeys qurish, DOM yangilanishlarini optimallashtirish va toza ma'lumot oqimini loyihalash
+                usullari.
+              </p>
+
+              <div class="lesson-takeaways">
+                <div class="takeaway-head">Asosiy tushunchalar</div>
+                <div id="player-lesson-notes" class="takeaway-body"></div>
+              </div>
+            </div>
+
+            <div class="lesson-nav-footer">
+              <button type="button" id="lesson-prev-btn" class="lesson-step-btn" aria-label="Oldingi dars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+                <span>Oldingi dars</span>
+              </button>
+              <button type="button" id="lesson-next-btn" class="lesson-step-btn" aria-label="Keyingi dars">
+                <span>Keyingi dars</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="instructors" class="section-block">
+      <div class="container">
+        <div class="section-header kinetic-reveal">
+          <div>
+            <span class="section-index">03. Ustozlar</span>
+            <h2 class="section-title">Amaliyotchi mentorlar jamoasi</h2>
+          </div>
+          <p class="section-copy">
+            Har bir kurs o'z sohasida yirik loyihalarni boshqarayotgan ustozlar tomonidan tayyorlangan.
+          </p>
+        </div>
+
+        <div id="instructors-grid" class="instructors-grid"></div>
+      </div>
+    </section>
+
+    <section id="progress" class="section-block">
+      <div class="container">
+        <div class="section-header kinetic-reveal">
+          <div>
+            <span class="section-index">04. O'quvchi tahlili</span>
+            <h2 class="section-title">Sizning shaxsiy o'sish ko'rsatkichingiz</h2>
+          </div>
+          <div class="level-indicator">
+            <span>Daraja:</span>
+            <strong id="progress-level-name">Izlanuvchi</strong>
+          </div>
+        </div>
+
+        <div class="progress-dashboard kinetic-reveal">
+          <div class="mastery-card">
+            <div class="ring-wrap">
+              <svg class="mastery-svg" viewBox="0 0 180 180" aria-label="Umumiy o'zlashtirish foizi">
+                <defs>
+                  <linearGradient id="ringAmberCobalt" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#3b82f6" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="90" cy="90" r="74" />
+                <circle id="mastery-ring-circle" class="ring-fg" cx="90" cy="90" r="74"
+                  stroke="url(#ringAmberCobalt)" />
+              </svg>
+              <div class="ring-center">
+                <strong id="mastery-percent-text">17%</strong>
+                <span>Umumiy natija</span>
+              </div>
+            </div>
+
+            <div class="mastery-stats-grid">
+              <div class="mini-stat">
+                <span class="mini-stat-label">Darslar</span>
+                <strong id="stat-lessons-done">4 / 24</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Tajriba</span>
+                <strong id="stat-xp-total">1 070 XP</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Faol kurs</span>
+                <strong id="stat-enrolled-count">2 ta</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Sertifikat</span>
+                <strong id="stat-cert-count">0 ta</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-right-col">
+            <div class="weekly-chart-card">
+              <div class="card-subhead">
+                <h3>Haftalik o'qish sur'ati</h3>
+                <span>Jami: 9.4 soat</span>
+              </div>
+              <div id="weekly-bars-chart" class="weekly-bars-chart"></div>
+            </div>
+
+            <div class="course-bars-card">
+              <div class="card-subhead">
+                <h3>Kurslar kesimidagi natija</h3>
+                <span>Davom ettirish uchun bosing</span>
+              </div>
+              <div id="course-progress-list" class="course-progress-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">ILMXONA</div>
+        <p class="footer-copy">Har kuni bir qadam oldinga — amaliy ta'lim ekotizimi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#courses">Kurslar</a>
+        <span aria-hidden="true">·</span>
+        <a href="#lessons">Darslar</a>
+        <span aria-hidden="true">·</span>
+        <a href="#instructors">Ustozlar</a>
+        <span aria-hidden="true">·</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="enrolled-drawer" class="enrolled-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading"
+    aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawer-heading">Mening kurslarim</h2>
+        <p id="drawer-sub">2 ta faol kurs</p>
+      </div>
+      <button type="button" id="drawer-close-btn" class="icon-btn" aria-label="Panelni yopish">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
